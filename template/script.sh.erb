@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/env bash
 
 # Benchmark info
 echo "TIMING - Starting main script at: $(date)"
@@ -38,4 +38,5 @@ export SING_GPU="--nv"
 export SING_BINDS=" -B /etc/nsswitch.conf -B /etc/sssd/ -B /var/lib/sss -B /etc/slurm -B /slurm -B /var/run/munge  -B `which sbatch ` -B `which srun ` -B `which sacct ` -B `which scontrol `   -B /usr/lib64/slurm/ "
 export SING_BINDS="$SING_BINDS  -B ${OMNIROOT}/omnisci-storage:/omnisci-storage  -B ${OMNIROOT}/Datasets:/omnisci/sample_datasets "
 
-singularity run $SING_GPU $SING_BINDS --pwd /omnisci $container_image 
+SINGULARITYENV_MAPD_WEB_PORT=${MAPD_WEB_PORT} SINGULARITYENV_MAPD_TCP_PORT=${MAPD_TCP_PORT} SINGULARITYENV_MAPD_HTTP_PORT=${MAPD_HTTP_PORT} SINGULARITYENV_MAPD_CALCITE_PORT=${MAPD_CALCITE_PORT} singularity run $SING_GPU $SING_BINDS --pwd /omnisci $container_image 
+

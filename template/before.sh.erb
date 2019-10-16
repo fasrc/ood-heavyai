@@ -31,6 +31,17 @@
 
 # Find available port to run server on
 port=$(find_port localhost 7000 11000 )
+export MAPD_TCP_PORT=${port}
+
+port=$(find_port localhost 7000 11000 )
+export MAPD_HTTP_PORT=${port}
+
+port=$(find_port localhost 7000 11000 )
+export MAPD_CALCITE_PORT=${port}
+
+## this is the one we need to expose to the proxy
+port=$(find_port localhost 7000 11000 )
+export MAPD_WEB_PORT=${port}
 
 # Generate SHA1 encrypted password (requires OpenSSL installed)
 SALT="$(create_passwd 16)"
@@ -39,20 +50,29 @@ PASSWORD_SHA1="$(echo -n "${password}${SALT}" | openssl dgst -sha1 | awk '{print
 
 export OMNIROOT=/scratch/$USER/$SLURM_JOB_ID
 
-mkdir ${OMNIROOT}/{Dataset,omnisci-storage}
-export CONFIG_FILE="${OMNIROOT}/omnisci-storage/omnisci.conf"
-# Generate configuration file with secure file permissions
-(
-umask 077
-cat > "${CONFIG_FILE}" << EOL
-[web]
-port = ${port}
-EOL
-)
+<%- unless context.omniroot.blank? -%>
+myfolder=<%= context.omniroot  %>
+mkdir -p $myfolder
+[ -d $myfolder ] && export OMNIROOT=$myfolder
+<%- end -%>
+
+echo $OMNIROOT
+
+mkdir -p ${OMNIROOT}/{Datasets,omnisci-storage}
+##export CONFIG_FILE="${OMNIROOT}/omnisci-storage/omnisci.conf"
+### Generate configuration file with secure file permissions
+##(
+##umask 077
+##cat > "${CONFIG_FILE}" << EOL
+##[web]
+##port = ${port}
+##EOL
+##)
+
+##cat ${OMNIROOT}/omnisci-storage/omnisci.conf
 
 ## For some reason if I use the config.py file to configure the notebook, the package nb_conda_kernels does not seem to work correctly.
 #  I will temporarily pass those attributes as command line arguments 
-export MY_PORT=${port}
 export MY_PASSWD=sha1:${SALT}:${PASSWORD_SHA1}
 export MY_BASEURL=/node/${host}/${port}/
 

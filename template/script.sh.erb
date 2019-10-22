@@ -31,7 +31,7 @@ set -x
 export SING_GPU=""
 
 <%- if !context.custom_num_gpus.to_i.zero? -%>
-export SING_GPU="--nv"
+export SING_GPU="--nv -B /usr/lib64/nvidia:/usr/local/nvidia/lib64 "
 <%- end -%>
 
 ## bind some extra stuff to be able to talk to slurm from within the container

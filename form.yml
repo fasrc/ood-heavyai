@@ -6,7 +6,7 @@ attributes:
   extra_jupyter_args: ""
   custom_time:
     label: "Allocated Time (expressed in MM , or HH:MM:SS , or DD-HH:MM)."
-    value: "04:00:00"
+    value: "08:00:00"
     widget: text_field
   bc_queue: 
     value: "gpu_test"

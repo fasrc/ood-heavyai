@@ -20,7 +20,8 @@ module list
 set -x
 # Benchmark info
 echo "TIMING - Starting omnisci at: $(date)"
-export container_image=/n/singularity_images/OOD/omnisci/v5.5.5/omnisci-ee-cuda_v5.5.5.sif
+#export container_image=/n/singularity_images/OOD/omnisci/v5.5.5/omnisci-ee-cuda_v5.5.5.sif
+export container_image=<%= context.heavyai_version %>
 
 export SING_GPU=""
 

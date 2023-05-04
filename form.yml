@@ -36,6 +36,15 @@ attributes:
     max:   8
     widget: number_field
     help: "Number of GPUs to allocate. Available only on GPU enabled partitions"
+  heavyai_version:
+    widget: select
+    label: "HeavyAI version"
+    options:
+      - [ "HeavyAI 7.0.0", "/n/singularity_images/OOD/omnisci/heavyai-ee-cuda_v7.0.0.sif" ]
+      - [ "OmniSci 5.5.5", "/n/singularity_images/OOD/omnisci/v5.5.5/omnisci-ee-cuda_v5.5.5.sif" ]
+    help: |
+      This defines the version of HeavyAI/OmniSci you want to use.
+
   custom_reservation:
     label: Reservation
     widget: text_field
@@ -59,6 +68,7 @@ form:
   - custom_num_cores
   - custom_num_gpus
   - custom_time
+  - heavyai_version
   - omniroot
   - envscript
   - bc_email_on_started

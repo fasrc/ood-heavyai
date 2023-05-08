@@ -56,9 +56,16 @@ mkdir -p $myfolder
 [ -d $myfolder ] && export OMNIROOT=$myfolder
 <%- end -%>
 
-echo $OMNIROOT
+echo "OMNIROOT: " $OMNIROOT
 
 mkdir -p ${OMNIROOT}/{Datasets,omnisci-storage}
+#mkdir -p ${OMNIROOT}/{Datasets,/var/lib/heavyai/storage/data,/var/lib/heavyai/storage/log}
+mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/data
+mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/log
+mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/lockfiles
+mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/mapd_data  # this is needed because HeavyAI creates a symlink
+
+
 ##export CONFIG_FILE="${OMNIROOT}/omnisci-storage/omnisci.conf"
 ### Generate configuration file with secure file permissions
 ##(

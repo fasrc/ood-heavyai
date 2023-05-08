@@ -31,7 +31,9 @@ export SING_GPU="--nv "
 
 ## bind some extra stuff to be able to talk to slurm from within the container
 export SING_BINDS=" -B /etc/nsswitch.conf -B /etc/sssd/ -B /var/lib/sss -B /etc/slurm -B /slurm -B /var/run/munge  -B `which sbatch ` -B `which srun ` -B `which sacct ` -B `which scontrol `   -B /usr/lib64/slurm/ "
-export SING_BINDS="$SING_BINDS  -B ${OMNIROOT}/omnisci-storage:/omnisci-storage  -B ${OMNIROOT}/Datasets:/omnisci/sample_datasets "
+#export SING_BINDS="$SING_BINDS  -B ${OMNIROOT}/omnisci-storage:/omnisci-storage  -B ${OMNIROOT}/Datasets:/omnisci/sample_datasets "
+#export SING_BINDS="$SING_BINDS  -B ${OMNIROOT}/var/lib/heavyai:/var/lib/heavyai  -B ${OMNIROOT}/Datasets:/omnisci/sample_datasets "
+export SING_BINDS="$SING_BINDS  -B ${OMNIROOT}:/var/lib/heavyai/storage/data -B ${OMNIROOT}/var/lib/heavyai/storage/lockfiles:/var/lib/heavyai/storage/lockfiles -B ${OMNIROOT}/var/lib/heavyai/storage/log:/var/lib/heavyai/storage/log -B ${OMNIROOT}/var/lib/heavyai/storage/mapd_data:/var/lib/heavyai/storage/mapd_data -B ${OMNIROOT}/Datasets:/omnisci/sample_datasets "
 
-SINGULARITYENV_MAPD_WEB_PORT=${MAPD_WEB_PORT} SINGULARITYENV_MAPD_TCP_PORT=${MAPD_TCP_PORT} SINGULARITYENV_MAPD_HTTP_PORT=${MAPD_HTTP_PORT} SINGULARITYENV_MAPD_CALCITE_PORT=${MAPD_CALCITE_PORT} singularity run $SING_GPU $SING_BINDS --pwd /omnisci $container_image 
+SINGULARITYENV_MAPD_WEB_PORT=${MAPD_WEB_PORT} SINGULARITYENV_MAPD_TCP_PORT=${MAPD_TCP_PORT} SINGULARITYENV_MAPD_HTTP_PORT=${MAPD_HTTP_PORT} SINGULARITYENV_MAPD_CALCITE_PORT=${MAPD_CALCITE_PORT} singularity run $SING_GPU $SING_BINDS --pwd /opt/heavyai $container_image
 

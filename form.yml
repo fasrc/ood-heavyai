@@ -41,7 +41,6 @@ attributes:
     label: "HeavyAI version"
     options:
       - [ "HeavyAI 7.0.0", "/n/singularity_images/OOD/omnisci/heavyai-ee-cuda_v7.0.0.sif" ]
-      - [ "OmniSci 5.5.5", "/n/singularity_images/OOD/omnisci/v5.5.5/omnisci-ee-cuda_v5.5.5.sif" ]
     help: |
       This defines the version of HeavyAI/OmniSci you want to use.
 
@@ -55,7 +54,7 @@ attributes:
   omniroot:
     label: location to map omnisci-storage
     widget: text_field
-    help: "This is the folder location that will be mapped to omnisci-storage. It should contain the subfolders {Datasets,omnisci-storage} (default: /scratch/$USER/$SLURM_JOB_ID)"
+    help: "This is the folder location that will be mapped to /var/lib/heavyai (default: /scratch/$USER/$SLURM_JOB_ID)"
   bc_account:
     label: "Slurm Account"
     help: "If you are not in multiple labs please leave this blank."

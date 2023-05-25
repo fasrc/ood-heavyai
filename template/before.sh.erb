@@ -58,30 +58,12 @@ mkdir -p $myfolder
 
 echo "OMNIROOT: " $OMNIROOT
 
-mkdir -p ${OMNIROOT}/{Datasets,omnisci-storage}
-#mkdir -p ${OMNIROOT}/{Datasets,/var/lib/heavyai/storage/data,/var/lib/heavyai/storage/log}
-mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/data
-mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/log
-mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/lockfiles
-mkdir -p ${OMNIROOT}/var/lib/heavyai/storage/mapd_data  # this is needed because HeavyAI creates a symlink
-
-
-##export CONFIG_FILE="${OMNIROOT}/omnisci-storage/omnisci.conf"
-### Generate configuration file with secure file permissions
-##(
-##umask 077
-##cat > "${CONFIG_FILE}" << EOL
-##[web]
-##port = ${port}
-##EOL
-##)
-
-##cat ${OMNIROOT}/omnisci-storage/omnisci.conf
+# Create HEAVYAI_BASE as explained in
+# https://docs.heavy.ai/installation-and-configuration/installation/upgrading-omnisci/upgrading-omnisci-1#essential-changes-for-release-6.0-of-heavy.ai-compared-to-omnisci
+mkdir -p ${OMNIROOT}/var/lib/heavyai/
 
 ## For some reason if I use the config.py file to configure the notebook, the package nb_conda_kernels does not seem to work correctly.
 #  I will temporarily pass those attributes as command line arguments 
 export MY_PASSWD=sha1:${SALT}:${PASSWORD_SHA1}
 export MY_BASEURL=/node/${host}/${port}/
-
-
 

@@ -48,19 +48,19 @@ SALT="$(create_passwd 16)"
 password="$(create_passwd 16)"
 PASSWORD_SHA1="$(echo -n "${password}${SALT}" | openssl dgst -sha1 | awk '{print $NF}')"
 
-export OMNIROOT=/scratch/$USER/$SLURM_JOB_ID
+export HEAVYAIBASE=/scratch/$USER/$SLURM_JOB_ID
 
-<%- unless context.omniroot.blank? -%>
-myfolder=<%= context.omniroot  %>
+<%- unless context.heavyai_base.blank? -%>
+myfolder=<%= context.heavyai_base  %>
 mkdir -p $myfolder
-[ -d $myfolder ] && export OMNIROOT=$myfolder
+[ -d $myfolder ] && export HEAVYAIBASE=$myfolder
 <%- end -%>
 
-echo "OMNIROOT: " $OMNIROOT
+echo "HEAVYAIBASE: " $HEAVYAIBASE
 
 # Create HEAVYAI_BASE as explained in
 # https://docs.heavy.ai/installation-and-configuration/installation/upgrading-omnisci/upgrading-omnisci-1#essential-changes-for-release-6.0-of-heavy.ai-compared-to-omnisci
-mkdir -p ${OMNIROOT}/var/lib/heavyai/
+mkdir -p ${HEAVYAIBASE}/var/lib/heavyai/
 
 ## For some reason if I use the config.py file to configure the notebook, the package nb_conda_kernels does not seem to work correctly.
 #  I will temporarily pass those attributes as command line arguments 

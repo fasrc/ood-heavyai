@@ -41,7 +41,6 @@ attributes:
     value: 1
     min:   0
     step:  1
-    max:   4
     widget: number_field
     help: |
       *sbatch --gres=gpu:\<ngpus\>*
@@ -51,16 +50,16 @@ attributes:
     options:
       - [ "HeavyAI 7.0.0", "/n/singularity_images/OOD/omnisci/heavyai-ee-cuda_v7.0.0.sif" ]
     help: |
-      This defines the version of HeavyAI/OmniSci you want to use.
+      This defines the version of HeavyAI you want to use.
 
   custom_reservation:
     label: Reservation
     widget: text_field
   envscript:
-    label: script to be executed before starting OmniSci
+    label: script to be executed before starting HeavyAI
     widget: text_field
     help: "This will be executed before starting the container outside the container"
-  omniroot:
+  heavyai_base:
     label: Location to map HEAVYAI_BASE (/var/lib/heavyai)
     widget: text_field
     help: "This is the folder location that will be mapped to /var/lib/heavyai (default: /scratch/$USER/$SLURM_JOB_ID)"
@@ -77,7 +76,7 @@ form:
   - custom_num_gpus
   - custom_time
   - heavyai_version
-  - omniroot
+  - heavyai_base
   - envscript
   - bc_email_on_started
   - custom_email_address

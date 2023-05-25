@@ -1,7 +1,7 @@
 ---
 name: HeavyAI
 category: Interactive Apps
-subcategory: FAS CGA
+subcategory: Web Apps
 role: batch_connect
 description: |
   Formely known as OmniSci.

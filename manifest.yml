@@ -1,10 +1,12 @@
 ---
-name: OmniSci
+name: HeavyAI
 category: Interactive Apps
-subcategory: FAS CGA
+subcategory: Web Apps
 role: batch_connect
 description: |
-  This app will launch [OmniSci] on a compute node on the  [FAS-RC] cluster:
+  Formely known as OmniSci.
 
-  [OmniSci]:  https://www.omnisci.com/platform/omniscidb
+  This app will launch [HeavyAI] on a compute node on the [FAS-RC] Cannon cluster.
+
+  [HeavyAI]:  https://www.heavy.ai/
   [FAS-RC]: https://www.rc.fas.harvard.edu

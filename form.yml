@@ -32,7 +32,6 @@ attributes:
     value: 2
     min:   1
     step:  1
-    max:   64
     widget: number_field
     help: |
       *sbatch -c, --cpus-per-task=\<ncpus\>*
@@ -66,6 +65,16 @@ attributes:
   bc_account:
     label: "Slurm Account"
     help: "If you are not in multiple labs please leave this blank."
+  extra_slurm:
+    label: Additional Slurm options
+    widget: text_field
+    help: |
+      additional slurm options (**long format option only**)<br>
+      Example :  --constraint=intel --exclusive
+
+      Please make sure the options you select are compatible with other fields in the form.<br>Also, please make sure you use **long format option only**<br>(e.g. --nodelist=holy7c24502 instead of -w holy7c24502)
+
+      If you are not familiar with Slurm we recommend to leave this blank.
 
 form:
   - modules
@@ -82,3 +91,4 @@ form:
   - custom_email_address
   - custom_reservation
   - bc_account
+  - extra_slurm

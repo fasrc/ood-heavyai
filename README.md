@@ -1,3 +1,6 @@
+> [!NOTE]
+> This repo is archived.
+
 # Batch Connect - HeavyAI
 
 This app runs in a Singularity container. The container is pulled from [HeavyAI
